@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог — RealEstate</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+  <header class="bg-gradient-to-r from-blue-500 to-blue-700 p-4 text-white shadow">
+    <div class="flex justify-between items-center max-w-6xl mx-auto">
+      <h1 class="text-xl font-bold">Наши предложения</h1>
+      <a href="index.html" class="bg-orange-500 px-4 py-2 rounded-lg hover:bg-orange-600 transition">Главная</a>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-6xl mx-auto p-6">
+    <!-- Фильтры -->
+    <div class="mb-6 flex gap-4 flex-wrap">
+      <input id="search" type="text" placeholder="Поиск..." class="border p-2 rounded flex-1">
+      <select id="type" class="border p-2 rounded">
+        <option value="">Все типы</option>
+        <option value="apartment">Квартира</option>
+        <option value="house">Дом</option>
+      </select>
+      <input id="priceFrom" type="number" placeholder="Цена от" class="border p-2 rounded w-32">
+      <input id="priceTo" type="number" placeholder="Цена до" class="border p-2 rounded w-32">
+      <button id="resetFilters" class="bg-gray-300 px-4 py-2 rounded hover:bg-gray-400">Сброс</button>
+    </div>
+
+    <!-- Список объявлений -->
+    <div id="catalog" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+  </main>
+
+  <footer class="bg-gray-200 p-4 text-center text-sm text-gray-600">
+    © <span id="year2"></span> RealEstate
+  </footer>
+
+  <script src="js/catalog.js"></script>
+</body>
+</html>

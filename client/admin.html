@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админ — RealEstate</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+  <header class="bg-gradient-to-r from-blue-500 to-blue-700 p-4 text-white shadow">
+    <div class="flex justify-between items-center max-w-6xl mx-auto">
+      <h1 class="text-xl font-bold">Админ-панель</h1>
+      <a href="catalog.html" class="bg-orange-500 px-4 py-2 rounded-lg hover:bg-orange-600 transition">Каталог</a>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-5xl mx-auto p-6">
+    <!-- Форма -->
+    <form id="propertyForm" class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-white p-6 rounded-lg shadow">
+      <input name="title" placeholder="Заголовок" class="border p-2 rounded" required>
+      <input name="description" placeholder="Описание" class="border p-2 rounded">
+      <input name="price" type="number" placeholder="Цена" class="border p-2 rounded" required>
+      <select name="type" class="border p-2 rounded">
+        <option value="apartment">Квартира</option>
+        <option value="house">Дом</option>
+      </select>
+      <input name="bedrooms" type="number" placeholder="Кол-во комнат" class="border p-2 rounded">
+      <input name="area" type="number" placeholder="Площадь (м²)" class="border p-2 rounded">
+      <select name="status" class="border p-2 rounded">
+        <option value="active">Активно</option>
+        <option value="archived">Архив</option>
+      </select>
+      <input type="file" name="image" class="border p-2 rounded">
+      <button class="col-span-full bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Сохранить</button>
+    </form>
+
+    <!-- Список -->
+    <h2 class="mt-8 mb-4 text-xl font-semibold">Список объявлений</h2>
+    <div id="propertiesList" class="grid gap-4"></div>
+  </main>
+
+  <footer class="bg-gray-200 p-4 text-center text-sm text-gray-600">
+    © <span id="year"></span> RealEstate
+  </footer>
+
+  <!-- ✅ правильный путь -->
+  <script src="js/admin.js"></script>
+</body>
+</html>
